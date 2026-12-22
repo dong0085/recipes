@@ -134,6 +134,6 @@ recipes photos chili     # remake one recipe's photo
 recipes photos --all     # remake every photo
 ```
 
-The API key comes from `OPENAI_API_KEY`, or from the macOS keychain entry `openai-api-key`. You can also drop in your own photo as `images/<recipe>.jpg`.
+The API key comes from `OPENAI_API_KEY`, from a `.env` file in this folder with the line `OPENAI_API_KEY=sk-...` (git ignores it, so it is never pushed), or from the macOS keychain entry `openai-api-key`. You can also drop in your own photo as `images/<recipe>.jpg`.
 
 When the display uses glow, it switches between light and dark themes to match macOS.

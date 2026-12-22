@@ -6,7 +6,8 @@
     python3 site/thumbnails.py --all        # remake every photo
 
 Photos are saved as images/<recipe>.jpg. The API key comes from the
-OPENAI_API_KEY variable, or from the macOS keychain entry "openai-api-key".
+OPENAI_API_KEY variable, from an OPENAI_API_KEY= line in .env (which git
+ignores), or from the macOS keychain entry "openai-api-key".
 """
 
 import argparse
@@ -41,6 +42,12 @@ def api_key():
     key = os.environ.get("OPENAI_API_KEY")
     if key:
         return key
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text().splitlines():
+            name, _, value = line.partition("=")
+            if name.strip() == "OPENAI_API_KEY" and value.strip():
+                return value.strip().strip("'\"")
     try:
         return subprocess.run(
             ["security", "find-generic-password", "-a", os.environ.get("USER", ""),
@@ -48,7 +55,7 @@ def api_key():
             capture_output=True, text=True, check=True,
         ).stdout.strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
-        sys.exit("No OpenAI key found. Set OPENAI_API_KEY or add the 'openai-api-key' keychain entry.")
+        sys.exit("No OpenAI key found. Set OPENAI_API_KEY, put it in .env, or add the 'openai-api-key' keychain entry.")
 
 
 def recipes():

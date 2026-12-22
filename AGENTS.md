@@ -84,7 +84,7 @@ All styling lives in `site/static/style.css`, with tokens at the top. Build new 
 
 - Model: `gpt-image-2`, 1536×1024, medium quality, about $0.05 per photo. The script shrinks each one to 1200px wide with `sips`.
 - Every photo uses the same art direction (the `STYLE` text in `thumbnails.py`): seen from directly above, one stoneware bowl or plate, pale linen, soft window light, muted colors. Keep this style so the archive looks like one set.
-- The API key comes from `OPENAI_API_KEY`, or from the macOS keychain entry `openai-api-key`.
+- The API key comes from `OPENAI_API_KEY`, from an `OPENAI_API_KEY=` line in `.env` (listed in `.gitignore`; never commit it), or from the macOS keychain entry `openai-api-key`.
 - Making photos sends the recipe text to OpenAI and costs money, so check with the owner before remaking many photos.
 
 ## Checking changes
